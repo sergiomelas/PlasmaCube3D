@@ -1,0 +1,67 @@
+================================================================================
+              PLASMACUBE 3D — MULTI-OS ISA-88 TEST PROTOCOL (FAT)
+================================================================================
+Date: 2026-12-06 (CONCLUDED & FROZEN — V0.1.0 Initial Flat-Windows Baseline)
+Milestone: V0.1.0 (Initial Baseline — Upstream KDE Plasma 6 Cube Clone,
+           Standalone Namespace Isolation & Flat 2D Desktop Faces)
+Author & Tester: Sergio Melas <sergiomelas@gmail.com>
+Target Stack: KDE Plasma 6 / KWin 6 (Declarative QML + QtQuick3D)
+
+Platform Validation Status & Qualification Scoreboard:
+  - LINUX KDE PLASMA 6 (KWin 6): [CONCLUDED & FROZEN — 100.0% (4/4)]
+      2 [ok] | 2 [ko->ok] | 0 [ko->imp] | 0 [ko->test] | 0 [  ] | 0 [NA] | 0 [ko]
+  - FREEBSD KDE PLASMA 6 (KWin 6): [PLANNED / DEFERRED TO V0.1.2]
+      0 [ok] | 0 [ko->ok] | 0 [ko->imp] | 0 [ko->test] | 0 [  ] | 4 [NA] | 0 [ko]
+  - TOTAL SCOREBOARD:
+      4 Applicable Tests Executed | 2 [ok] | 2 [ko->ok] | 0 [ko->imp] |
+      0 [ko] | 0 [  ] | 4 [NA] (FreeBSD planned for V0.1.2)
+      STATUS: CONCLUDED & FROZEN — 100.0% PASSED (LINUX BASELINE)
+
+Test Status Legend (ISA-88 Qualification Standard):
+  - [ok]        : Compliant / Passed (human live Gate 2 qualification)
+  - [  ]        : Pending human live Gate 2 test
+  - [ko]        : Non-conformance / Defect logged
+  - [ko->test]  : Remediation built & packaged; awaiting human re-test
+  - [ko->ok]    : Remediation verified / Passed on human re-test (indelible)
+  - [ko->imp]   : Remediation verified; minor non-blocking polish pending
+  - [NA]        : Not Applicable / Deferred to later milestone
+================================================================================
+SESSION 1: LINUX — KDE PLASMA 6 (KWin 6 Wayland/X11)
+================================================================================
+
+0. Crashes during test
+   [ok] : Zero KWin compositor crashes during baseline bring-up
+
+1. BASELINE ISOLATION & FLAT-WINDOWS CUBE VERIFICATION
+   [ko->ok] 1.1 Standalone Effect Namespace & Upstream Isolation:
+        - BUG: Cloning /usr/share/kwin/effects/cube/ verbatim kept Id='cube',
+          colliding directly with KDE Plasma 6's stock Desktop Cube effect and
+          its kwinrc [Effect-cube] configuration group.
+        - SOLVED: Assigned dedicated standalone Id='cube3dwindows' in
+          metadata.json while keeping stock /usr/share/kwin/effects/cube/
+          100% untouched. Verified clean coexistence in System Settings.
+   [ko->ok] 1.2 Declarative KPackage Metadata & VERSION Parity:
+        - BUG: Initial workspace scaffold lacked a unified VERSION source and
+          automated validation of KPackageStructure, X-Plasma-API, and
+          metadata.json fields.
+        - SOLVED: Added root VERSION (Version=0.1.0), GPL COPYING, .gitignore,
+          and verified KPackageStructure='KWin/Effect' and
+          X-Plasma-API='declarativescript' discovery via kpackagetool6.
+   [ok] 1.3 Flat 2D Desktop Face Rendering Baseline (3+ Virtual Desktops):
+        - Verified classic flattened 2D desktop faces (DesktopView.qml onto a
+          single z=0 #Rectangle per CubeFace) render across 3+ virtual
+          desktops with mouse orbit, scroll zoom, and Left/Right switching.
+   [ok] 1.4 KConfigXT Schema Baseline (main.xml):
+        - Verified upstream CubeFaceDisplacement, DistanceFactor, MouseInvert,
+          Background, and SkyBox entries parse cleanly via xmllint.
+
+================================================================================
+SESSION 1 RESULT: [CONCLUDED & FROZEN] (Linux KDE Plasma 6 / KWin 6 — 100.0%)
+================================================================================
+  * Tests: [4] | Passed: [2] [ok] | Squashed: [2] [ko->ok] (1.1, 1.2)
+  * Protocol Limitations: [0] [NA] | Open Defects: [0] [ko] | Compliance: 100.0%
+================================================================================
+SESSION 2: FREEBSD — KDE PLASMA 6 (PLANNED FOR V0.1.2)
+================================================================================
+  * Status: [NA] — FreeBSD native pkg(8) & KWin 6 qualification formally
+    deferred to Milestone V0.1.2 (4/4 [NA]).
