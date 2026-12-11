@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Sergio Melas <sergiomelas@gmail.com>
+    SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+<ui version="4.0">
+ <class>Cube3DWindowsConfig</class>
+ <widget class="QWidget" name="Cube3DWindowsConfig">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>520</width>
+    <height>480</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Desktop Cube (3D Windows)</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <widget class="QGroupBox" name="elevationGroup">
+     <property name="title">
+      <string>3D Window Elevation</string>
+     </property>
+     <layout class="QFormLayout" name="elevationFormLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_WindowElevationStep">
+        <property name="text">
+         <string>Window Z-spacing (per layer):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="kcfg_WindowElevationStep">
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="minimum">
+         <double>0.0</double>
+        </property>
+        <property name="maximum">
+         <double>200.0</double>
+        </property>
+        <property name="singleStep">
+         <double>5.0</double>
+        </property>
+        <property name="suffix">
+         <string> px</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_MaxTotalElevation">
+        <property name="text">
+         <string>Maximum stack elevation:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="kcfg_MaxTotalElevation">
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="minimum">
+         <double>40.0</double>
+        </property>
+        <property name="maximum">
+         <double>800.0</double>
+        </property>
+        <property name="singleStep">
+         <double>10.0</double>
+        </property>
+        <property name="suffix">
+         <string> px</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_DockElevation">
+        <property name="text">
+         <string>Panel / Dock elevation:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QDoubleSpinBox" name="kcfg_DockElevation">
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="minimum">
+         <double>0.0</double>
+        </property>
+        <property name="maximum">
+         <double>200.0</double>
+        </property>
+        <property name="singleStep">
+         <double>2.0</double>
+        </property>
+        <property name="suffix">
+         <string> px</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QCheckBox" name="kcfg_FloatDocksAboveWindows">
+        <property name="text">
+         <string>Float panels and docks above normal windows</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QCheckBox" name="kcfg_AnimateElevation">
+        <property name="text">
+         <string>Smoothly animate Z-elevation on cube open/close</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QCheckBox" name="kcfg_ClipOverhangingWindows">
+        <property name="text">
+         <string>Clip overhanging windows to cube face edges</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="appearanceGroup">
+     <property name="title">
+      <string>Appearance &amp; Shadows</string>
+     </property>
+     <layout class="QFormLayout" name="appearanceFormLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_FaceOpacity">
+        <property name="text">
+         <string>Cube face opacity:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="kcfg_FaceOpacity">
+        <property name="minimum">
+         <number>10</number>
+        </property>
+        <property name="maximum">
+         <number>100</number>
+        </property>
+        <property name="singleStep">
+         <number>5</number>
+        </property>
+        <property name="suffix">
+         <string> %</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QCheckBox" name="kcfg_ShowWindowShadows">
+        <property name="text">
+         <string>Project window drop shadows onto desktop face</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_ShadowOpacity">
+        <property name="text">
+         <string>Shadow opacity:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QSpinBox" name="kcfg_ShadowOpacity">
+        <property name="minimum">
+         <number>0</number>
+        </property>
+        <property name="maximum">
+         <number>100</number>
+        </property>
+        <property name="singleStep">
+         <number>5</number>
+        </property>
+        <property name="suffix">
+         <string> %</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="skySphereGroup">
+     <property name="title">
+      <string>Infinite Sky Sphere (Bitmap)</string>
+     </property>
+     <layout class="QFormLayout" name="skySphereFormLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_Background">
+        <property name="text">
+         <string>Background mode:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="kcfg_Background">
+        <item>
+         <property name="text">
+          <string>Solid Color</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Infinite Sky Sphere (Bitmap)</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_SkySphereImage">
+        <property name="text">
+         <string>Sky sphere bitmap path:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="kcfg_SkySphereImage">
+        <property name="placeholderText">
+         <string>/path/to/image.jpg (leave empty for built-in 360° skydome)</string>
+        </property>
+        <property name="toolTip">
+         <string>Absolute path or file:// URL to a PNG, JPG, WebP, HDR, or EXR bitmap mapped onto an infinite sphere. You can paste a path or drag a file from Dolphin.</string>
+        </property>
+        <property name="clearButtonEnabled">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_SkySphereBlur">
+        <property name="text">
+         <string>Sky sphere blur:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QSpinBox" name="kcfg_SkySphereBlur">
+        <property name="minimum">
+         <number>0</number>
+        </property>
+        <property name="maximum">
+         <number>100</number>
+        </property>
+        <property name="singleStep">
+         <number>5</number>
+        </property>
+        <property name="suffix">
+         <string> %</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_SkySphereRotation">
+        <property name="text">
+         <string>Sky sphere rotation:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QDoubleSpinBox" name="kcfg_SkySphereRotation">
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="minimum">
+         <double>-180.0</double>
+        </property>
+        <property name="maximum">
+         <double>180.0</double>
+        </property>
+        <property name="singleStep">
+         <double>15.0</double>
+        </property>
+        <property name="suffix">
+         <string> °</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="label_SkySphereBrightness">
+        <property name="text">
+         <string>Sky sphere brightness:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QDoubleSpinBox" name="kcfg_SkySphereBrightness">
+        <property name="decimals">
+         <number>2</number>
+        </property>
+        <property name="minimum">
+         <double>0.2</double>
+        </property>
+        <property name="maximum">
+         <double>3.0</double>
+        </property>
+        <property name="singleStep">
+         <double>0.1</double>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="cubeCameraGroup">
+     <property name="title">
+      <string>Cube Geometry &amp; Camera</string>
+     </property>
+     <layout class="QFormLayout" name="cubeCameraFormLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_CubeFaceDisplacement">
+        <property name="text">
+         <string>Cube face displacement:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="kcfg_CubeFaceDisplacement">
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="minimum">
+         <double>0.0</double>
+        </property>
+        <property name="maximum">
+         <double>500.0</double>
+        </property>
+        <property name="singleStep">
+         <double>10.0</double>
+        </property>
+        <property name="suffix">
+         <string> px</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_DistanceFactor">
+        <property name="text">
+         <string>Camera distance factor:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="kcfg_DistanceFactor">
+        <property name="decimals">
+         <number>2</number>
+        </property>
+        <property name="minimum">
+         <double>1.0</double>
+        </property>
+        <property name="maximum">
+         <double>5.0</double>
+        </property>
+        <property name="singleStep">
+         <double>0.1</double>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QCheckBox" name="kcfg_MouseInvertedX">
+        <property name="text">
+         <string>Invert horizontal mouse drag</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QCheckBox" name="kcfg_MouseInvertedY">
+        <property name="text">
+         <string>Invert vertical mouse drag</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>10</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

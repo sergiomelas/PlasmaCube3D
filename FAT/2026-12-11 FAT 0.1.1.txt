@@ -1,0 +1,121 @@
+================================================================================
+              PLASMACUBE 3D — MULTI-OS ISA-88 TEST PROTOCOL (FAT)
+================================================================================
+Date: 2026-12-11 (CONCLUDED & FROZEN — V0.1.1 First 3D Floating Windows Alpha)
+Milestone: V0.1.1 (First Alpha — 3D Floating Windows +Z Layers, Projected
+           Base Shadows, Dock Elevation, Infinite 360-deg Sky-Sphere & .deb)
+Author & Tester: Sergio Melas <sergiomelas@gmail.com>
+Target Stack: KDE Plasma 6 / KWin 6 (Pure QML + QtQuick3D + KConfigXT XML)
+
+Platform Validation Status & Qualification Scoreboard:
+  - LINUX KDE PLASMA 6 (KWin 6 — .deb): [CONCLUDED & FROZEN — 100.0% (14/14)]
+      9 [ok] | 5 [ko->ok] | 0 [ko->imp] | 0 [ko->test] | 0 [  ] | 0 [NA] | 0 [ko]
+  - FREEBSD KDE PLASMA 6 (KWin 6): [PLANNED / DEFERRED TO V0.1.2]
+      0 [ok] | 0 [ko->ok] | 0 [ko->imp] | 0 [ko->test] | 0 [  ] | 14 [NA] | 0 [ko]
+  - TOTAL SCOREBOARD:
+      14 Applicable Tests Executed | 9 [ok] | 5 [ko->ok] | 0 [ko->imp] |
+      0 [ko] | 0 [  ] | 14 [NA] (FreeBSD planned for V0.1.2)
+      STATUS: CONCLUDED & FROZEN — 100.0% PASSED (LINUX ALPHA)
+
+Test Status Legend (ISA-88 Qualification Standard):
+  - [ok]        : Compliant / Passed (human live Gate 2 qualification)
+  - [  ]        : Pending human live Gate 2 test
+  - [ko]        : Non-conformance / Defect logged
+  - [ko->test]  : Remediation built & packaged; awaiting human re-test
+  - [ko->ok]    : Remediation verified / Passed on human re-test (indelible)
+  - [ko->imp]   : Remediation verified; minor non-blocking polish pending
+  - [NA]        : Not Applicable / Deferred to later milestone
+================================================================================
+SESSION 1: LINUX — KDE PLASMA 6 (KWin 6 Wayland — .deb)
+================================================================================
+
+0. Crashes during test
+   [ok] : Zero KWin compositor crashes during live alpha testing
+
+1. PACKAGING, INSTALLATION & LIVE RELOAD
+   [ko->ok] 1.1 Debian .deb Packaging, User-Space Override & Live Reload:
+        - BUG: Stale user-space copy in ~/.local/share/kwin/effects/
+          cube3dwindows/ shadowed the system /usr/share/kwin-wayland/effects/
+          cube3dwindows/ .deb installation, causing outdated QML to load after
+          package upgrades.
+        - SOLVED: Documented removal of user-space overrides via kpackagetool6,
+          added postinst/prerm session D-Bus unloadEffect/loadEffect hooks in
+          BuildDeb.sh, and verified clean live reload after removing stale
+          local copies.
+
+2. ACTIVATION, SHORTCUTS & NAVIGATION
+   [ko->ok] 2.1 Global Shortcut Activation & Coexistence With Stock Cube:
+        - BUG: Reusing Meta+C caused global shortcut conflicts with stock KDE
+          Desktop Cube, leaving both effects unable to trigger via keyboard.
+        - SOLVED: Bound dedicated ShortcutHandler sequence 'Meta+Shift+C' with
+          unique action name 'Cube3DWindows' in main.qml and verified clean
+          activation alongside stock cube.
+   [ok] 2.2 Mouse Orbit, Scroll-Wheel Zoom & Keyboard Switching:
+        - Verified 360-deg mouse orbit, scroll zoom, Left/Right desktop
+          rotation, Enter/Space selection, and Esc cancellation.
+
+3. 3D FLOATING WINDOWS, DOCK ELEVATION & SHADOWS
+   [ko->ok] 3.1 Live 3D Floating Windows Rendering on Cube Faces:
+        - BUG: Opening the cube initially rendered only desktop wallpapers with
+          zero floating windows due to three QtQuick3D 6 / QML runtime errors:
+          (a) DefaultMaterial does not expose 'alphaMode' in QtQuick3D 6,
+          (b) Cube.qml passed 'sharedWindowModel: sharedWindowModel' creating a
+          binding loop, and (c) Repeater3D delegate threw 'ReferenceError:
+          model is not defined' inside FloatingWindow.qml.
+        - SOLVED: Switched to PrincipledMaterial (baseColorMap, NoLighting,
+          alphaMode Blend/Opaque), instantiated KWinComponents.WindowModel
+          directly inside CubeFace.qml, declared 'required property QtObject
+          window' in FloatingWindow.qml, and upgraded BuildBin.sh Gate 3 to
+          compile every QML file via live Qt 6 QQmlEngine. Verified live 3D
+          floating windows cleanly on re-test.
+   [ok] 3.2 Per-Face Normalized +Z Stacking Order & Stack Compression:
+        - Verified overlapping windows elevate cleanly along +Z by
+          stackingOrder with zero Z-fighting and compress smoothly under
+          MaxTotalElevation.
+   [ok] 3.3 Panel & Dock Elevation (Plasma Panels & WayPlank):
+        - Verified dedicated DockElevation and FloatDocksAboveWindows ordering.
+   [ok] 3.4 Projected Base-Plane Drop Shadows (z = 0):
+        - Verified Kirigami.ShadowedRectangle drop shadows project onto
+          DesktopBaseView beneath lifted windows without Z-fighting.
+   [ok] 3.5 Smooth Enter / Exit Z-Elevation Animation:
+        - Verified windows smoothly lift on activation and land flush on close.
+   [ok] 3.6 Face Opacity Transparency (3+ Virtual Desktops):
+        - Verified configurable FaceOpacity translucency across 3+ cube faces.
+   [ok] 3.7 Overhanging Window Edge Clipping & HiDPI Buffer Geometry:
+        - Verified ClipOverhangingWindows clamping and bufferGeometry CSD
+          shadow preservation on HiDPI displays.
+
+4. INFINITE 360-DEGREE SKY-SPHERE BACKDROP
+   [ko->ok] 4.1 Custom Sky-Sphere Bitmap With Spaces/Brackets & sRGB Fidelity:
+        - BUG: Loading local wallpaper paths containing spaces and brackets
+          ('[10wallpaper.com].jpg') failed raw file:// URL parsing, and default
+          QtQuick3D tonemapping washed out standard sRGB panoramas.
+        - SOLVED: Implemented RFC-3986 percent-encoding helper
+          encodeLocalPathToFileUrl(), switched SceneEnvironment to
+          TonemapModeNone, and bundled skydome_default.jpg seamless starfield
+          fallback. Verified live on re-test.
+   [ok] 4.2 Sky-Sphere Blur, Rotation & Brightness Controls:
+        - Verified live SkySphereBlur, SkySphereRotation, and
+          SkySphereBrightness adjustments plus Solid Color fallback.
+
+5. SYSTEM SETTINGS CONFIGURATION UI
+   [ko->ok] 5.1 KConfigXT main.xml <-> config.ui Wiring & Custom Sky Path UI:
+        - BUG: Initial config dialog lacked sky-sphere bitmap path and sphere
+          controls, and required strict 1:1 kcfg_* key parity verification.
+        - SOLVED: Added SkySphereImage/Blur/Rotation/Brightness widgets in
+          config.ui matching main.xml entries, enforced automated Gate 2
+          xmllint + 1:1 parity check in BuildBin.sh, and verified live save.
+   [ok] 5.2 Clean Persistence Across Effect Reloads:
+        - Verified saved kwinrc [Effect-cube3dwindows] values persist across
+          unloadEffect/loadEffect reloads.
+
+================================================================================
+SESSION 1 RESULT: [CONCLUDED & FROZEN] (Linux KDE Plasma 6 / KWin 6 — 100.0%)
+================================================================================
+  * Tests: [14] | Passed: [9] [ok] | Squashed: [5] [ko->ok] (1.1, 2.1, 3.1, 4.1, 5.1)
+  * Protocol Limitations: [0] [NA] | Open Defects: [0] [ko] | Compliance: 100.0%
+================================================================================
+SESSION 2: FREEBSD — KDE PLASMA 6 (PLANNED FOR V0.1.2)
+================================================================================
+  * Status: [NA] — FreeBSD native pkg(8) & KWin 6 qualification formally
+    deferred to Milestone V0.1.2 (14/14 [NA]).
