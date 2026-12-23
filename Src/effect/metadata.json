@@ -1,0 +1,44 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "sergiomelas@gmail.com",
+                "Name": "Sergio Melas"
+            },
+            {
+                "Email": "vlad.zahorodnii@kde.org",
+                "Name": "Vlad Zahorodnii"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Arrange desktops in a 3D virtual cube with floating elevated windows and docks",
+        "Description[ca]": "Organitza els escriptoris en un cub virtual 3D amb finestres i docks flotants",
+        "Description[de]": "Ordnet Arbeitsflächen als 3D-Würfel mit schwebenden Fenstern und Docks an",
+        "Description[es]": "Organiza los escritorios en un cubo virtual 3D con ventanas y docks flotantes",
+        "Description[fr]": "Organise les bureaux en un cube virtuel 3D avec fenêtres et docks flottants",
+        "Description[it]": "Disponi i desktop in un cubo virtuale 3D con finestre e dock fluttuanti",
+        "Description[ru]": "Располагает рабочие столы в 3D-кубе с парящими объёмными окнами и доками",
+        "Description[uk]": "Розташовує стільниці у 3D-кубі з плаваючими піднятими вікнами та панелями",
+        "Description[zh_CN]": "将虚拟桌面排列为带悬浮立体窗口和停靠栏的 3D 立方体",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-effect-cube",
+        "Id": "cube3dwindows",
+        "License": "GPL",
+        "Name": "PlasmaCube 3D (3D Windows)",
+        "Name[ca]": "PlasmaCube 3D (Finestres 3D)",
+        "Name[de]": "PlasmaCube 3D (3D-Fenster)",
+        "Name[es]": "PlasmaCube 3D (Ventanas 3D)",
+        "Name[fr]": "PlasmaCube 3D (Fenêtres 3D)",
+        "Name[it]": "PlasmaCube 3D (Finestre 3D)",
+        "Name[ru]": "PlasmaCube 3D (3D-окна)",
+        "Name[uk]": "PlasmaCube 3D (3D-вікна)",
+        "Name[zh_CN]": "PlasmaCube 3D (3D 窗口)",
+        "Version": "0.1.2"
+    },
+    "X-KDE-ConfigModule": "kwin_cube3dwindows_config",
+    "X-KDE-Ordering": 60,
+    "X-KWin-Border-Activate": true,
+    "X-Plasma-API": "declarativescript",
+    "X-KWin-Config-TranslationDomain": "kwin_effect_cube3dwindows"
+}

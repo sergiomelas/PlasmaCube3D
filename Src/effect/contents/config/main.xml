@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (C) 2026 Sergio Melas <sergiomelas@gmail.com>
+  Copyright (C) 2022 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
+
+  This file is part of PlasmaCube 3D.
+  Derived from KDE Plasma 6 KWin Desktop Cube (GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL).
+
+  PlasmaCube 3D is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 2 of the License, or
+  version 3 of the License.
+
+  PlasmaCube 3D is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+    <kcfgfile name=""/>
+    <group name="">
+        <!-- Upstream Cube camera & scene parameters -->
+        <entry name="CubeFaceDisplacement" type="Int">
+            <default>100</default>
+            <min>0</min>
+            <max>500</max>
+        </entry>
+        <entry name="DistanceFactor" type="Int">
+            <default>175</default>
+            <min>100</min>
+            <max>500</max>
+        </entry>
+        <entry name="BorderActivate" type="IntList" />
+        <entry name="TouchBorderActivate" type="IntList" />
+        <entry name="MouseInvertedX" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="MouseInvertedY" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="SkyBox" type="Url" />
+        <entry name="Background" type="Enum">
+            <default>SkyBox</default>
+            <choices>
+                <choice name="Color" />
+                <choice name="SkyBox" />
+            </choices>
+        </entry>
+        <entry name="BackgroundColor" type="Color">
+            <default>#212427</default>
+        </entry>
+
+        <!-- Infinite Sky Sphere (Skydome Bitmap) parameters -->
+        <entry name="SkySphereImage" type="String">
+            <default></default>
+        </entry>
+        <entry name="SkySphereBlur" type="Int">
+            <default>0</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+        <entry name="SkySphereRotation" type="Int">
+            <default>0</default>
+            <min>-180</min>
+            <max>180</max>
+        </entry>
+        <entry name="SkySphereBrightness" type="Int">
+            <default>100</default>
+            <min>20</min>
+            <max>300</max>
+        </entry>
+
+        <!-- 3D Floating Windows & Slab parameters -->
+        <entry name="WindowElevationStep" type="Int">
+            <default>35</default>
+            <min>0</min>
+            <max>200</max>
+        </entry>
+        <entry name="MaxTotalElevation" type="Int">
+            <default>280</default>
+            <min>40</min>
+            <max>800</max>
+        </entry>
+        <entry name="DockElevation" type="Int">
+            <default>18</default>
+            <min>0</min>
+            <max>200</max>
+        </entry>
+        <entry name="FloatDocksAboveWindows" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="FaceOpacity" type="Int">
+            <default>90</default>
+            <min>10</min>
+            <max>100</max>
+        </entry>
+        <entry name="ShowWindowShadows" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="ShadowOpacity" type="Int">
+            <default>45</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+        <entry name="AnimateElevation" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="ClipOverhangingWindows" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="SlabThickness" type="Int">
+            <default>8</default>
+            <min>1</min>
+            <max>20</max>
+        </entry>
+        <entry name="BlackBackFace" type="Bool">
+            <default>true</default>
+        </entry>
+    </group>
+</kcfg>

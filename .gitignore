@@ -6,9 +6,12 @@
 *.kate-swp
 .*.kate-swp
 
-# Build Scratch & Staging Artifacts (Packaged deliverables live in build/linux/)
+# Build Scratch & Staging Artifacts (Packaged deliverables live in build/{linux,bsd}/)
 build/.staging*/
+build/.kcm_*/
+build/locale/
 build/linux/cube3dwindows/
+build/bsd/cube3dwindows/
 
 # Local AI Governance & Scratch (Never Commit)
 AI_RULES.md

@@ -1,0 +1,165 @@
+# Spanish translations for PlasmaCube 3D.
+# Copyright (C) 2026 Sergio Melas <sergiomelas@gmail.com>
+# This file is distributed under the same GPL-2.0/GPL-3.0 license as PlasmaCube 3D.
+msgid ""
+msgstr ""
+"Project-Id-Version: kwin-effect-cube3dwindows 0.1.2\n"
+"Report-Msgid-Bugs-To: sergiomelas@gmail.com\n"
+"PO-Revision-Date: 2026-12-28 00:00+0000\n"
+"Last-Translator: Sergio Melas <sergiomelas@gmail.com>\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "/path/to/image.jpg or file:// URL (empty = built-in)"
+msgstr "/ruta/imagen.jpg o URL file:// (vacío = integrado)"
+
+msgid "3D Windows && Slabs"
+msgstr "Ventanas 3D && Grosor"
+
+msgid "3D screen & window thickness:"
+msgstr "Grosor 3D de pantallas y ventanas:"
+
+msgid "Add Virtual Desktop"
+msgstr "Añadir escritorio virtual"
+
+msgid "Appearance && Shadows"
+msgstr "Apariencia && Sombras"
+
+msgid "Arrange desktops in a 3D virtual cube with floating elevated windows and docks"
+msgstr "Organiza los escritorios en un cubo virtual 3D con ventanas y docks flotantes"
+
+msgid "At least 1 virtual desktop is required to display PlasmaCube 3D, but %1 are present"
+msgstr "Se requiere al menos 1 escritorio virtual para mostrar PlasmaCube 3D, pero hay %1"
+
+msgid "At least 1 virtual desktop is required to display PlasmaCube 3D, but %1 is present"
+msgstr "Se requiere al menos 1 escritorio virtual para mostrar PlasmaCube 3D, pero hay %1"
+
+msgid "Background && Sky Sphere"
+msgstr "Fondo && Esfera celeste"
+
+msgid "Background mode:"
+msgstr "Modo de fondo:"
+
+msgid "Browse..."
+msgstr "Examinar..."
+
+msgid "Camera distance factor:"
+msgstr "Factor de distancia de cámara:"
+
+msgid "Choose Sky Sphere Image"
+msgstr "Elegir imagen de esfera celeste"
+
+msgid "Choose Solid Background Color"
+msgstr "Elegir color de fondo sólido"
+
+msgid "Clip overhanging windows to cube face edges"
+msgstr "Recortar las ventanas que sobresalen a los bordes de la cara del cubo"
+
+msgid "Could not locate PlasmaCube 3D effect package."
+msgstr "No se pudo localizar el paquete del efecto PlasmaCube 3D."
+
+msgid "Cube Geometry && Camera"
+msgstr "Geometría del cubo && Cámara"
+
+msgid "Cube face displacement:"
+msgstr "Desplazamiento de caras del cubo:"
+
+msgid "Cube face opacity:"
+msgstr "Opacidad de las caras del cubo:"
+
+msgid "Enter a local path / file:// URL, or use Copy Location in Dolphin and paste here (PNG, JPG, WebP, HDR, or EXR)."
+msgstr "Introduce una ruta / URL file:// o usa 'Copiar ubicación' en Dolphin y pégala aquí (PNG, JPG, WebP, HDR, EXR)."
+
+msgid "Float panels and docks above normal windows"
+msgstr "Mantener paneles y docks por encima de las ventanas normales"
+
+msgid "Hex color (#RRGGBB) used when Background mode is set to Solid Color."
+msgstr "Color hexadecimal (#RRGGBB) usado en modo Color sólido."
+
+msgid "Infinite Sky Sphere (Bitmap)"
+msgstr "Esfera celeste infinita (Mapa de bits)"
+
+msgid "Invert horizontal mouse drag"
+msgstr "Invertir arrastre horizontal del ratón"
+
+msgid "Invert vertical mouse drag"
+msgstr "Invertir arrastre vertical del ratón"
+
+msgid "Maximum stack elevation:"
+msgstr "Elevación máxima de la pila:"
+
+msgid "Missing PlasmaCube 3D config files (main.xml / config.ui)."
+msgstr "Faltan archivos de configuración de PlasmaCube 3D (main.xml / config.ui)."
+
+msgid "Note: With 1 or 2 virtual desktops, face opacity is automatically locked to 100% opaque."
+msgstr "Nota: con 1 o 2 escritorios virtuales, la opacidad de las caras se bloquea al 100%."
+
+msgid "Open color picker for Solid Color background mode"
+msgstr "Abrir el selector de color para el fondo sólido"
+
+msgid "Open file chooser to select a sky-sphere bitmap"
+msgstr "Abrir el selector de archivos para elegir una imagen de esfera celeste"
+
+msgid "Panel / Dock elevation:"
+msgstr "Elevación de paneles / dock:"
+
+msgid "Pick Color..."
+msgstr "Elegir color..."
+
+msgid "PlasmaCube 3D (3D Windows)"
+msgstr "PlasmaCube 3D (Ventanas 3D)"
+
+msgid "Project window drop shadows onto desktop face"
+msgstr "Proyectar sombras de las ventanas sobre la cara del escritorio"
+
+msgid "Shadow opacity:"
+msgstr "Opacidad de sombra:"
+
+msgid "Sky Sphere Images (*.png *.jpg *.jpeg *.webp *.hdr *.exr);;All Files (*)"
+msgstr "Imágenes de esfera celeste (*.png *.jpg *.jpeg *.webp *.hdr *.exr);;Todos los archivos (*)"
+
+msgid "Sky sphere bitmap path:"
+msgstr "Ruta de imagen de la esfera celeste:"
+
+msgid "Sky sphere blur:"
+msgstr "Desenfoque de esfera celeste:"
+
+msgid "Sky sphere brightness:"
+msgstr "Brillo de esfera celeste:"
+
+msgid "Sky sphere rotation:"
+msgstr "Rotación de esfera celeste:"
+
+msgid "Smoothly animate Z-elevation on cube open/close"
+msgstr "Animar suavemente la elevación Z al abrir/cerrar el cubo"
+
+msgid "Solid Color"
+msgstr "Color sólido"
+
+msgid "Solid background color (%1) — click to choose"
+msgstr "Color de fondo sólido (%1) — clic para elegir"
+
+msgid "Solid background color:"
+msgstr "Color de fondo sólido:"
+
+msgid "Solid black rear face on 3D slabs (uncheck for mirrored extruded content)"
+msgstr "Cara trasera negra sólida en bloques 3D (desmarcar para contenido reflejado)"
+
+msgid "Supports PNG, JPG, WebP, HDR, and EXR. Enter a path / file:// URL, or use 'Copy Location' in Dolphin and paste here (empty = built-in)."
+msgstr "Admite PNG, JPG, WebP, HDR y EXR. Introduce una ruta / URL file:// o usa 'Copiar ubicación' en Dolphin y pégala aquí (vacío = integrado)."
+
+msgid "Supports PNG, JPG, WebP, HDR, and EXR. Use Browse..., drag from Dolphin, or enter a path / file:// URL (empty = built-in)."
+msgstr "Admite PNG, JPG, WebP, HDR y EXR. Usa Examinar..., arrastra desde Dolphin o introduce una ruta / URL file:// (vacío = integrado)."
+
+msgid "Toggle PlasmaCube 3D (3D Windows)"
+msgstr "Activar/desactivar PlasmaCube 3D (Ventanas 3D)"
+
+msgid "Unable to open config.ui."
+msgstr "No se pudo abrir config.ui."
+
+msgid "Window Z-spacing (per layer):"
+msgstr "Espaciado Z de ventanas (por capa):"
+

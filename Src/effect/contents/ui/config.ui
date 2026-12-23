@@ -1,0 +1,835 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (C) 2026 Sergio Melas <sergiomelas@gmail.com>
+
+  This file is part of PlasmaCube 3D.
+
+  PlasmaCube 3D is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 2 of the License, or
+  version 3 of the License.
+
+  PlasmaCube 3D is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<ui version="4.0">
+ <class>Cube3DWindowsConfig</class>
+ <widget class="QWidget" name="Cube3DWindowsConfig">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>640</width>
+    <height>380</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>PlasmaCube 3D (3D Windows)</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <widget class="QTabWidget" name="settingsTabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab_ElevationSlabs">
+      <attribute name="title">
+       <string>3D Windows &amp;&amp; Slabs</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="tabElevationLayout">
+       <item>
+        <layout class="QFormLayout" name="elevationFormLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_WindowElevationStep">
+           <property name="text">
+            <string>Window Z-spacing (per layer):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <layout class="QHBoxLayout" name="row_WindowElevationStep">
+           <item>
+            <widget class="QSpinBox" name="kcfg_WindowElevationStep">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>200</number></property>
+             <property name="singleStep"><number>5</number></property>
+             <property name="value"><number>35</number></property>
+             <property name="suffix"><string> px</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_WindowElevationStep">
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>200</number></property>
+             <property name="singleStep"><number>5</number></property>
+             <property name="pageStep"><number>20</number></property>
+             <property name="value"><number>35</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_MaxTotalElevation">
+           <property name="text">
+            <string>Maximum stack elevation:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <layout class="QHBoxLayout" name="row_MaxTotalElevation">
+           <item>
+            <widget class="QSpinBox" name="kcfg_MaxTotalElevation">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>40</number></property>
+             <property name="maximum"><number>800</number></property>
+             <property name="singleStep"><number>10</number></property>
+             <property name="value"><number>280</number></property>
+             <property name="suffix"><string> px</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_MaxTotalElevation">
+             <property name="minimum"><number>40</number></property>
+             <property name="maximum"><number>800</number></property>
+             <property name="singleStep"><number>10</number></property>
+             <property name="pageStep"><number>50</number></property>
+             <property name="value"><number>280</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="label_DockElevation">
+           <property name="text">
+            <string>Panel / Dock elevation:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <layout class="QHBoxLayout" name="row_DockElevation">
+           <item>
+            <widget class="QSpinBox" name="kcfg_DockElevation">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>200</number></property>
+             <property name="singleStep"><number>2</number></property>
+             <property name="value"><number>18</number></property>
+             <property name="suffix"><string> px</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_DockElevation">
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>200</number></property>
+             <property name="singleStep"><number>2</number></property>
+             <property name="pageStep"><number>20</number></property>
+             <property name="value"><number>18</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="label_SlabThickness">
+           <property name="text">
+            <string>3D screen &amp; window thickness:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <layout class="QHBoxLayout" name="row_SlabThickness">
+           <item>
+            <widget class="QSpinBox" name="kcfg_SlabThickness">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>1</number></property>
+             <property name="maximum"><number>20</number></property>
+             <property name="singleStep"><number>1</number></property>
+             <property name="value"><number>8</number></property>
+             <property name="suffix"><string> pt</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_SlabThickness">
+             <property name="minimum"><number>1</number></property>
+             <property name="maximum"><number>20</number></property>
+             <property name="singleStep"><number>1</number></property>
+             <property name="pageStep"><number>2</number></property>
+             <property name="value"><number>8</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="4" column="1">
+          <widget class="QCheckBox" name="kcfg_BlackBackFace">
+           <property name="text">
+            <string>Solid black rear face on 3D slabs (uncheck for mirrored extruded content)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QCheckBox" name="kcfg_FloatDocksAboveWindows">
+           <property name="text">
+            <string>Float panels and docks above normal windows</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QCheckBox" name="kcfg_AnimateElevation">
+           <property name="text">
+            <string>Smoothly animate Z-elevation on cube open/close</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="1">
+          <widget class="QCheckBox" name="kcfg_ClipOverhangingWindows">
+           <property name="text">
+            <string>Clip overhanging windows to cube face edges</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacer_ElevationSlabs">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size><width>20</width><height>20</height></size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_AppearanceShadows">
+      <attribute name="title">
+       <string>Appearance &amp;&amp; Shadows</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="tabAppearanceLayout">
+       <item>
+        <layout class="QFormLayout" name="appearanceFormLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_FaceOpacity">
+           <property name="text">
+            <string>Cube face opacity:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <layout class="QHBoxLayout" name="row_FaceOpacity">
+           <item>
+            <widget class="QSpinBox" name="kcfg_FaceOpacity">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>10</number></property>
+             <property name="maximum"><number>100</number></property>
+             <property name="singleStep"><number>5</number></property>
+             <property name="value"><number>90</number></property>
+             <property name="suffix"><string> %</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_FaceOpacity">
+             <property name="minimum"><number>10</number></property>
+             <property name="maximum"><number>100</number></property>
+             <property name="singleStep"><number>5</number></property>
+             <property name="pageStep"><number>10</number></property>
+             <property name="value"><number>90</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="label_FaceOpacityNote">
+           <property name="text">
+            <string>Note: With 1 or 2 virtual desktops, face opacity is automatically locked to 100% opaque.</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QCheckBox" name="kcfg_ShowWindowShadows">
+           <property name="text">
+            <string>Project window drop shadows onto desktop face</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="label_ShadowOpacity">
+           <property name="text">
+            <string>Shadow opacity:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <layout class="QHBoxLayout" name="row_ShadowOpacity">
+           <item>
+            <widget class="QSpinBox" name="kcfg_ShadowOpacity">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>100</number></property>
+             <property name="singleStep"><number>5</number></property>
+             <property name="value"><number>45</number></property>
+             <property name="suffix"><string> %</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_ShadowOpacity">
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>100</number></property>
+             <property name="singleStep"><number>5</number></property>
+             <property name="pageStep"><number>10</number></property>
+             <property name="value"><number>45</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacer_AppearanceShadows">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size><width>20</width><height>20</height></size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_SkySphere">
+      <attribute name="title">
+       <string>Background &amp;&amp; Sky Sphere</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="tabSkySphereLayout">
+       <item>
+        <layout class="QFormLayout" name="backgroundModeLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_Background">
+           <property name="text">
+            <string>Background mode:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QComboBox" name="kcfg_Background">
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <item>
+            <property name="text">
+             <string>Solid Color</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Infinite Sky Sphere (Bitmap)</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QStackedWidget" name="backgroundStack">
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <widget class="QWidget" name="page_SolidColor">
+          <layout class="QVBoxLayout" name="solidColorPageLayout">
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <layout class="QFormLayout" name="solidColorFormLayout">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_BackgroundColor">
+               <property name="text">
+                <string>Solid background color:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="row_BackgroundColor">
+               <item>
+                <widget class="QLineEdit" name="kcfg_BackgroundColor">
+                 <property name="placeholderText">
+                  <string>#212427</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Hex color (#RRGGBB) used when Background mode is set to Solid Color.</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="button_BackgroundColor">
+                 <property name="visible">
+                  <bool>false</bool>
+                 </property>
+                 <property name="minimumSize">
+                  <size><width>96</width><height>0</height></size>
+                 </property>
+                 <property name="text">
+                  <string>Pick Color...</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Open color picker for Solid Color background mode</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <spacer name="spacer_SolidColor">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size><width>20</width><height>20</height></size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="page_SkySphere">
+          <layout class="QVBoxLayout" name="skySpherePageLayout">
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <layout class="QFormLayout" name="skySphereFormLayout">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_SkySphereImage">
+               <property name="text">
+                <string>Sky sphere bitmap path:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="row_SkySphereImage">
+               <item>
+                <widget class="QLineEdit" name="kcfg_SkySphereImage">
+                 <property name="placeholderText">
+                  <string>/path/to/image.jpg or file:// URL (empty = built-in)</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Enter a local path / file:// URL, or use Copy Location in Dolphin and paste here (PNG, JPG, WebP, HDR, or EXR).</string>
+                 </property>
+                 <property name="clearButtonEnabled">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="button_BrowseSkySphere">
+                 <property name="visible">
+                  <bool>false</bool>
+                 </property>
+                 <property name="text">
+                  <string>Browse...</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Open file chooser to select a sky-sphere bitmap</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLabel" name="label_SkySphereHint">
+               <property name="text">
+                <string>Supports PNG, JPG, WebP, HDR, and EXR. Enter a path / file:// URL, or use 'Copy Location' in Dolphin and paste here (empty = built-in).</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="label_SkySphereBlur">
+               <property name="text">
+                <string>Sky sphere blur:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <layout class="QHBoxLayout" name="row_SkySphereBlur">
+               <item>
+                <widget class="QSpinBox" name="kcfg_SkySphereBlur">
+                 <property name="minimumSize">
+                  <size><width>105</width><height>0</height></size>
+                 </property>
+                 <property name="maximumSize">
+                  <size><width>105</width><height>16777215</height></size>
+                 </property>
+                 <property name="minimum"><number>0</number></property>
+                 <property name="maximum"><number>100</number></property>
+                 <property name="singleStep"><number>5</number></property>
+                 <property name="value"><number>0</number></property>
+                 <property name="suffix"><string> %</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSlider" name="slider_SkySphereBlur">
+                 <property name="minimum"><number>0</number></property>
+                 <property name="maximum"><number>100</number></property>
+                 <property name="singleStep"><number>5</number></property>
+                 <property name="pageStep"><number>10</number></property>
+                 <property name="value"><number>0</number></property>
+                 <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="3" column="0">
+              <widget class="QLabel" name="label_SkySphereRotation">
+               <property name="text">
+                <string>Sky sphere rotation:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <layout class="QHBoxLayout" name="row_SkySphereRotation">
+               <item>
+                <widget class="QSpinBox" name="kcfg_SkySphereRotation">
+                 <property name="minimumSize">
+                  <size><width>105</width><height>0</height></size>
+                 </property>
+                 <property name="maximumSize">
+                  <size><width>105</width><height>16777215</height></size>
+                 </property>
+                 <property name="minimum"><number>-180</number></property>
+                 <property name="maximum"><number>180</number></property>
+                 <property name="singleStep"><number>15</number></property>
+                 <property name="value"><number>0</number></property>
+                 <property name="suffix"><string> °</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSlider" name="slider_SkySphereRotation">
+                 <property name="minimum"><number>-180</number></property>
+                 <property name="maximum"><number>180</number></property>
+                 <property name="singleStep"><number>15</number></property>
+                 <property name="pageStep"><number>30</number></property>
+                 <property name="value"><number>0</number></property>
+                 <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="4" column="0">
+              <widget class="QLabel" name="label_SkySphereBrightness">
+               <property name="text">
+                <string>Sky sphere brightness:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="1">
+              <layout class="QHBoxLayout" name="row_SkySphereBrightness">
+               <item>
+                <widget class="QSpinBox" name="kcfg_SkySphereBrightness">
+                 <property name="minimumSize">
+                  <size><width>105</width><height>0</height></size>
+                 </property>
+                 <property name="maximumSize">
+                  <size><width>105</width><height>16777215</height></size>
+                 </property>
+                 <property name="minimum"><number>20</number></property>
+                 <property name="maximum"><number>300</number></property>
+                 <property name="singleStep"><number>10</number></property>
+                 <property name="value"><number>100</number></property>
+                 <property name="suffix"><string> %</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSlider" name="slider_SkySphereBrightness">
+                 <property name="minimum"><number>20</number></property>
+                 <property name="maximum"><number>300</number></property>
+                 <property name="singleStep"><number>10</number></property>
+                 <property name="pageStep"><number>25</number></property>
+                 <property name="value"><number>100</number></property>
+                 <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <spacer name="spacer_SkySphere">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size><width>20</width><height>20</height></size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_CubeCamera">
+      <attribute name="title">
+       <string>Cube Geometry &amp;&amp; Camera</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="tabCubeCameraLayout">
+       <item>
+        <layout class="QFormLayout" name="cubeCameraFormLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_CubeFaceDisplacement">
+           <property name="text">
+            <string>Cube face displacement:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <layout class="QHBoxLayout" name="row_CubeFaceDisplacement">
+           <item>
+            <widget class="QSpinBox" name="kcfg_CubeFaceDisplacement">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>500</number></property>
+             <property name="singleStep"><number>10</number></property>
+             <property name="value"><number>100</number></property>
+             <property name="suffix"><string> px</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_CubeFaceDisplacement">
+             <property name="minimum"><number>0</number></property>
+             <property name="maximum"><number>500</number></property>
+             <property name="singleStep"><number>10</number></property>
+             <property name="pageStep"><number>50</number></property>
+             <property name="value"><number>100</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_DistanceFactor">
+           <property name="text">
+            <string>Camera distance factor:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <layout class="QHBoxLayout" name="row_DistanceFactor">
+           <item>
+            <widget class="QSpinBox" name="kcfg_DistanceFactor">
+             <property name="minimumSize">
+              <size><width>105</width><height>0</height></size>
+             </property>
+             <property name="maximumSize">
+              <size><width>105</width><height>16777215</height></size>
+             </property>
+             <property name="minimum"><number>100</number></property>
+             <property name="maximum"><number>500</number></property>
+             <property name="singleStep"><number>10</number></property>
+             <property name="value"><number>175</number></property>
+             <property name="suffix"><string> %</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSlider" name="slider_DistanceFactor">
+             <property name="minimum"><number>100</number></property>
+             <property name="maximum"><number>500</number></property>
+             <property name="singleStep"><number>10</number></property>
+             <property name="pageStep"><number>25</number></property>
+             <property name="value"><number>175</number></property>
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="2" column="1">
+          <widget class="QCheckBox" name="kcfg_MouseInvertedX">
+           <property name="text">
+            <string>Invert horizontal mouse drag</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QCheckBox" name="kcfg_MouseInvertedY">
+           <property name="text">
+            <string>Invert vertical mouse drag</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacer_CubeCamera">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size><width>20</width><height>20</height></size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>kcfg_WindowElevationStep</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_WindowElevationStep</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_WindowElevationStep</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_WindowElevationStep</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_MaxTotalElevation</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_MaxTotalElevation</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_MaxTotalElevation</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_MaxTotalElevation</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_DockElevation</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_DockElevation</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_DockElevation</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_DockElevation</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_SlabThickness</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_SlabThickness</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_SlabThickness</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_SlabThickness</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_FaceOpacity</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_FaceOpacity</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_FaceOpacity</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_FaceOpacity</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_ShadowOpacity</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_ShadowOpacity</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_ShadowOpacity</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_ShadowOpacity</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_SkySphereBlur</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_SkySphereBlur</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_SkySphereBlur</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_SkySphereBlur</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_SkySphereRotation</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_SkySphereRotation</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_SkySphereRotation</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_SkySphereRotation</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_SkySphereBrightness</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_SkySphereBrightness</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_SkySphereBrightness</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_SkySphereBrightness</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_CubeFaceDisplacement</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_CubeFaceDisplacement</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_CubeFaceDisplacement</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_CubeFaceDisplacement</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_DistanceFactor</sender><signal>valueChanged(int)</signal>
+   <receiver>slider_DistanceFactor</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>slider_DistanceFactor</sender><signal>valueChanged(int)</signal>
+   <receiver>kcfg_DistanceFactor</receiver><slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_Background</sender><signal>currentIndexChanged(int)</signal>
+   <receiver>backgroundStack</receiver><slot>setCurrentIndex(int)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_ShowWindowShadows</sender><signal>toggled(bool)</signal>
+   <receiver>kcfg_ShadowOpacity</receiver><slot>setEnabled(bool)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_ShowWindowShadows</sender><signal>toggled(bool)</signal>
+   <receiver>slider_ShadowOpacity</receiver><slot>setEnabled(bool)</slot>
+  </connection>
+ </connections>
+</ui>

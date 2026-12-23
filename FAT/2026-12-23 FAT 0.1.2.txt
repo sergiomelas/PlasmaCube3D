@@ -1,0 +1,361 @@
+================================================================================
+              PLASMACUBE 3D — MULTI-OS ISA-88 TEST PROTOCOL (FAT)
+================================================================================
+Date: 2026-12-28 (OPEN GATE 2 — V0.1.2 Phase B.1 + Mega-Review B1..B11)
+Milestone: V0.1.2 (First Public Multi-OS Release — Thick 3D Slabs, 4-Tab KCM,
+           9-Language i18n, Browse + Color Swatch, 1/2/3+ Desktops, ROCK Mode)
+Author & Tester: Sergio Melas <sergiomelas@gmail.com>
+Target Stack: KDE Plasma 6 / KWin 6 (QtQuick3D QML Effect + Native Qt6/KF6 KCM)
+
+Platform Validation Status & Qualification Scoreboard (2 Platforms):
+  - LINUX KDE PLASMA 6 (KWin 6 — .deb / .rpm / .kpackage): [QUALIFIED — 100.0% (28/28)]
+      12 [ok] | 16 [ko->ok] | 0 [ko->imp] | 0 [ko->test] | 0 [  ] | 0 [NA] | 0 [ko]
+  - FREEBSD KDE PLASMA 6 (KWin 6 — FreeBSD 15.x .pkg): [OPEN GATE 2 — 0.0% (0/28)]
+      0 [ok] | 0 [ko->ok] | 0 [ko->imp] | 0 [ko->test] | 28 [  ] | 0 [NA] | 0 [ko]
+  - TOTAL SCOREBOARD (2 PLATFORMS: LINUX + FREEBSD):
+      56 Numbered Tests (+ 2 Crashes Gates = 58 Checkpoints) | 56 Applicable |
+      12 [ok] | 16 [ko->ok] | 0 [ko->imp] | 0 [NA] | 0 [ko] | 0 [ko->test] | 28 [  ]
+      STATUS: OPEN GATE 2 — 50.0% (LINUX 28/28 QUALIFIED, FREEBSD 0/28 BARE-METAL)
+
+Test Status Legend (ISA-88 Qualification Standard):
+  - [ok]        : Compliant / Passed (Phase B.1: {[ok], [ko->ok]} from frozen
+                  FAT 0.1.1 consolidated on untouched Linux components)
+  - [  ]        : Pending human live Gate 2 test (initial / new feature gate)
+  - [ko]        : Non-conformance / Defect logged
+  - [ko->test]  : Remediation built & packaged (Gate 1); awaiting live human
+                  re-test across target platforms (Gate 2)
+  - [ko->ok]    : Remediation verified / Passed on human re-test (indelible)
+  - [ko->imp]   : Remediation verified; minor non-blocking polish pending
+  - [NA]        : Not Applicable / Compositor or OS protocol limitation
+================================================================================
+SESSION 1: LINUX — KDE PLASMA 6 (KWin 6 Wayland/X11 — .deb / .rpm)
+================================================================================
+
+0. Crashes during test
+   [ok] : Zero crashes across full Linux KDE Plasma 6 qualification
+
+1. PACKAGING, INSTALLATION, UPGRADE & LIVE RELOAD
+   [ko->ok] 1.1 System Package Install & Clean Upgrade (.deb / .rpm / .kpackage):
+        - FIX (B7, B10): Added explicit libkf6configgui6, libkf6coreaddons6,
+          and libkf6i18n6 runtime Depends in BuildDeb.sh; standalone .kpackage
+          routes KCM to kcm_kwin4_genericscripted (KDE Store ready, 0 C++ deps)
+          while .deb/.rpm ship native kwin_cube3dwindows_config.so.
+        - Install build/linux/kwin-effect-cube3dwindows_0.1.2_amd64.deb (or
+          .x86_64.rpm) cleanly with zero unmet runtime dependencies and zero
+          -dev packages required at runtime.
+        - Verify QML files install to /usr/share/kwin-wayland/effects/
+          cube3dwindows/ and KCM plugin installs to /usr/lib/<multiarch>/qt6/
+          plugins/kwin/effects/configs/kwin_cube3dwindows_config.so.
+   [ok] 1.2 User-Space Override Isolation & Clean Uninstall:
+        - Confirm no stale ~/.local/share/kwin/effects/cube3dwindows/ shadows
+          the system package; test kpackagetool6 --remove when applicable.
+        - Uninstall package cleanly and verify prerm unloads cube3dwindows via
+          D-Bus without leaving orphaned files or broken KWin state.
+   [ko->ok] 1.3 Live KWin D-Bus Reload & Clean Session Logs:
+        - FIX (B4): Renamed CubeCameraController.rotation -> cameraRotation to
+          eliminate Qt 6 QML property-override warnings in KWin logs.
+        - Execute qdbus6 unloadEffect / loadEffect cube3dwindows and inspect
+          'journalctl --user -u plasma-kwin_wayland -f' for 0 QML compile
+          errors, 0 ReferenceErrors, and 0 property-override warnings.
+
+2. ACTIVATION, SHORTCUTS & NAVIGATION CONTROLS
+   [ko->ok] 2.1 Activation Triggers (Shortcut, Custom Shortcut & Screen Edges):
+        - FIX (B6): Updated ShortcutHandler.text in main.qml to 'Toggle
+          PlasmaCube 3D (3D Windows)'.
+        - Open and close the cube via default Meta+Shift+C shortcut; verify
+          shortcut rebinding and Screen Edge / Touch Border activation.
+   [ko->ok] 2.2 Mouse Orbit, Scroll-Wheel Zoom & Camera Controls:
+        - FIX (B4): Verify smooth 360-deg orbit, -80..+80 deg vertical pitch
+          range (equator = 0), and zoom after cameraRotation rename, plus
+          Invert X/Y checkboxes and Camera distance factor (100-500%).
+   [ko->ok] 2.3 Keyboard Navigation & Click-to-Select Picking:
+        - FIX (B2): Added null guards in Cube.desktopAt(), desktopAzimuth(),
+          and ScreenView.switchTo().
+        - Verify Left/Right arrow keys, Enter/Space select, Esc cancel, and
+          click-to-select on cube faces and floating 3D windows.
+
+3. VIRTUAL DESKTOP GEOMETRY MODES (1, 2 & 3+ DESKTOPS)
+   [ko->ok] 3.1 Single Virtual Desktop (1 Desktop Mode):
+        - FIX (B6): Updated PlaceholderView.qml text to >= 1 desktop.
+        - Configure exactly 1 virtual desktop and open PlasmaCube 3D: verify
+          centered rotatable 3D desktop slab, face opacity locked to 100%, and
+          obsidian-black vs. mirrored extruded rear face toggle.
+   [ok] 3.2 Dual Virtual Desktops (2 Desktops Mode):
+        - Configure 2 virtual desktops: verify flush back-to-back 180 deg slab
+          with zero seam or Z-fighting, face opacity automatically locked to
+          100% opaque, and smooth flip between desktop 1 and desktop 2.
+   [ko->ok] 3.3 Classic Prism / Cube (3, 4 & 6+ Desktops):
+        - FIX (B2): Guarded Cube.desktopAt()/desktopAzimuth() against empty or
+          transient null faceRepeater items.
+        - Configure 3, 4, and 6 virtual desktops: verify polygonal prism
+          geometry, Cube face displacement (0-500 px), zero top/bottom caps,
+          and smooth switching across all faces.
+
+4. 3D FLOATING WINDOWS, SLABS & DOCK ELEVATION
+   [ok] 4.1 Per-Face Normalized +Z Stacking Order & Stack Compression:
+        - Open 5+ overlapping windows on one desktop: verify each window lifts
+          along +Z in exact stackingOrder with zero Z-fighting, respecting
+          Window Z-spacing (per layer) and compressing smoothly under Maximum
+          stack elevation when many windows are open.
+   [ok] 4.2 Thick 3D Screen & Window Slabs (1-20 pt) & Rear Face Mode:
+        - Adjust 3D screen & window thickness (1-20 pt): verify solid 3D
+          parallelepiped depth and subtly lit extruded edges on both desktop
+          screens and floating windows with crisp inset rounded corners.
+        - Toggle 'Solid black rear face on 3D slabs': checked shows solid
+          obsidian-black back; unchecked shows horizontally-mirrored extruded
+          rear content aligned 1:1 along Z on screens and windows.
+   [ko->ok] 4.3 Panel & Dock Elevation & 3D Thickness (Plasma Panels & WayPlank):
+        - FIX (B8): Added alpha-masked multi-slice 3D extrusion + rear face for
+          win.dock in FloatingWindow.qml matching SlabThickness (1-20 pt) while
+          keeping transparent dock margins 100% invisible (zero black box).
+        - Verify panels/docks float at dedicated Panel / Dock elevation with
+          clean 3D thickness and BlackBackFace parity.
+        - Toggle 'Float panels and docks above normal windows' ON vs. OFF and
+          confirm correct Z ordering relative to maximized/normal windows.
+   [ok] 4.4 Smooth Enter / Exit Z-Elevation Animation:
+        - With 'Smoothly animate Z-elevation on cube open/close' ON, verify
+          windows smoothly lift off z=0 on open and land flush on close; with
+          checkbox OFF, verify instant snap to target elevation.
+   [ok] 4.5 Overhanging Windows (Clipped vs. Extended 3D Floating Slab):
+        - Drag a window partially past left, right, top, and bottom screen
+          edges: with 'Clip overhanging windows to cube face edges' ON, window
+          clips cleanly to face edges; with checkbox OFF, full 3D window slab
+          extends freely into 3D space outside the screen edges.
+   [ko->ok] 4.6 Live Window Lifecycle Safety While Cube Is Open:
+        - FIX (B2): Added null guards across desktop/face transitions.
+        - Open, close, minimize, unminimize, and restack windows while the
+          cube is active: verify zero crashes, zero orphaned slabs, and zero
+          null/destroyed object QML errors.
+
+5. BASE-PLANE SHADOWS & APPEARANCE
+   [ok] 5.1 Projected Drop Shadows on Desktop Plane (z = 0):
+        - Toggle 'Project window drop shadows onto desktop face' ON/OFF and
+          adjust Shadow opacity (0-100%): verify soft drop shadows under
+          lifted windows animate smoothly with elevation and zero Z-fighting.
+   [ko->ok] 5.2 Face Opacity Transparency & 1-2 Desktop Lock:
+        - FIX (B3): KCM now queries KWin VirtualDesktopManager count over
+          D-Bus and disables FaceOpacity SpinBox + Slider when <= 2 desktops.
+        - Verify clean 10-100% translucency on 3+ desktops and locked opaque
+          rendering + grayed-out Settings controls on 1-2 desktops.
+
+6. INFINITE 360-DEGREE SKY-SPHERE BACKDROP
+   [ko->ok] 6.1 Default Bundled Skydome & Solid Color Fallback:
+        - FIX (B1, B3): Added skyImageProbe default fallback and inline Solid
+          Background Color picker (kcfg_BackgroundColor + QColorDialog swatch).
+        - Verify empty path renders skydome_default.jpg and switching to Solid
+          Color applies the picked BackgroundColor cleanly.
+   [ko->ok] 6.2 Custom Bitmap Loading, Special Paths & Missing-File Fallback:
+        - FIX (B1): Normalized unencoded file:// URLs with spaces/brackets via
+          resolveImageUrl() and added async skyImageProbe Image.Error fallback.
+        - Load PNG/JPG/WebP/HDR/EXR including spaces & '[...]' and enter a
+          missing path to verify graceful fallback to skydome_default.jpg.
+   [ok] 6.3 Sky-Sphere Controls (Blur, Rotation, Brightness & Color Fidelity):
+        - Adjust Sky sphere blur (0-100%), rotation (-180 to +180 deg), and
+          brightness (20-300%): verify smooth live updates and accurate colors
+          under TonemapModeNone (no washed-out HDR blowout).
+
+7. NATIVE SYSTEM SETTINGS KCM (kwin_cube3dwindows_config.so)
+   [ko->ok] 7.1 KCM Layout, 4-Tab UI, Unified Sync & 9-Language Native i18n:
+        - FIX (B3, B11): 4-tab QTabWidget layout, stacked Solid Color vs. Sky
+          Sphere pages, <= 2 desktop opacity lock, and native 9-language
+          contents/locale/*.mo i18n (po/generate_translations.py; verified via
+          FAT/Test Files/Localization/switch_lang.sh across .deb and .kpackage).
+        - Verify all 11 SpinBox+Slider pairs sync bidirectionally, '&' tab
+          titles render cleanly, and Defaults/Reset/Apply/OK behave properly.
+   [ko->ok] 7.2 Inline 'Browse...' File Chooser, Color Swatch & Drag-and-Drop:
+        - FIX (B3, B10, B11): Pure visual QColorDialog swatch (hiding hex box
+          in native C++ KCM), real Dolphin text/uri-list DnD eventFilter, and
+          clean hidden buttons + Copy Location hint in standalone .kpackage.
+        - Verify 'Browse...', visual color chooser, manual entry, & Dolphin DnD.
+   [ok] 7.3 Live Reconfigure Dispatch (Zero Compositor Restart):
+        - Change elevation, slab thickness, sky image, or opacity and click
+          Apply: verify reconfigureEffect("cube3dwindows") updates KWin live.
+
+8. MULTI-MONITOR, HIDPI & COMPOSITOR COEXISTENCE
+   [ok] 8.1 Multi-Monitor Isolation & HiDPI Buffer Geometry:
+        - Verify per-screen ScreenView/CubeFace isolation on multi-monitor
+          setups and crisp HiDPI rendering (fractional/integer scale, CSD
+          shadows via bufferGeometry without cut-off borders).
+   [ok] 8.2 Coexistence With Stock KDE Cube & Session Persistence:
+        - Verify enabling/disabling stock 'cube' alongside 'cube3dwindows'
+          causes zero shortcut or config collisions, and all saved settings
+          persist cleanly across Plasma Log Out / Log In.
+
+9. HIDDEN EASTER EGG (ROCK MODE)
+   [ko->ok] 9.1 Activation & Clean Teardown:
+        - FIX (B5): stopRockMode() now clears secretKeyBuffer and stops
+          secretBufferResetTimer on exit.
+        - Open cube, type 'ROCK', exit via 'ROCK'/Esc/desktop switch: verify
+          clean audio, FrameAnimation, and timer teardown.
+   [ko->ok] 9.2 Live Rock Streams, Station Switch, Mute & Offline Fallback:
+        - FIX (B5): handleRockStreamError() now stops/destroys rockPlayer
+          after max retries, and missing-QtMultimedia hint is OS-agnostic.
+        - Verify SomaFM / Radio Paradise streams, [N] switch, [M] mute, and
+          clean visual-only offline fallback.
+   [ok] 9.3 Visual Synchronization & Scrolling Credits Marquee:
+        - Verify multi-band +Z window equalizer dance, cycling stage-light
+          edge reflections, and smooth right-to-left scrolling marquee
+          crediting both Sergio Melas and Vlad Zahorodnii.
+
+================================================================================
+SESSION 1 RESULT: [QUALIFIED] (Linux KDE Plasma 6 / KWin 6)
+================================================================================
+  * Tests: [28] | Passed: [12] [ok] | Squashed: [16] [ko->ok] | [0] [ko->imp]
+  * Pending: [0] [  ] | Re-Test: [0] [ko->test] | Open Defects: [0] [ko]
+  * Protocol Limitations: [0] [NA] | Compliance: [100.0]%
+
+================================================================================
+SESSION 2: FREEBSD — KDE PLASMA 6 (KWin 6 — FreeBSD 14.x / 15.x .pkg)
+================================================================================
+NOTE — COMMUNITY BARE-METAL VERIFICATION REQUESTED (FREEBSD 14.x / 15.x):
+  - Native FreeBSD .pkg packaging, /usr/local/share/kwin-wayland/effects/ install,
+    D-Bus live reload, and the native Qt6/KF6 C++ Settings KCM were verified in a
+    FreeBSD 15.1 VMware VM (Plasma 6.7.5).
+  - Live 3D OpenGL rendering cannot be tested inside a FreeBSD VMware VM: FreeBSD
+    ships no vmwgfx/vkms DRM kernel driver (no /dev/dri/*), Plasma 6.7+ dropped
+    kwin_x11, and KWin 6.8's software RenderDevice requires Linux-only /dev/udmabuf,
+    so kwin_wayland falls back to QPainter (disabling all OpenGL/QuickScene effects).
+  - Session 2 tests are intentionally left OPEN for FreeBSD bare-metal testing on
+    real Intel/AMD/NVIDIA GPUs with drm-kmod or nvidia-drm-kmod (/dev/dri active).
+    Community testers: please report bare-metal results via GitHub Issues!
+
+0. Crashes during test
+   [  ] : Situation
+
+1. PACKAGING, INSTALLATION, UPGRADE & LIVE RELOAD
+   [  ] 1.1 System Package Install & Clean Upgrade (FreeBSD .pkg / .kpackage):
+        - NOTE (B7, B9, B10): Installs effect to /usr/local/share/kwin-wayland/
+          effects/cube3dwindows/ (required by FreeBSD plasma6-kwin 6.7.5+
+          Wayland) plus compatibility symlink at /usr/local/share/kwin/
+          effects/cube3dwindows; standalone .kpackage uses genericscripted KCM.
+        - Install build/bsd/kwin-effect-cube3dwindows-0.1.2.pkg via
+          'sudo pkg add -f' cleanly with native FreeBSD:15:amd64 ABI.
+        - Verify PlasmaCube 3D appears in System Settings -> Desktop Effects
+          and KCM plugin loads from /usr/local/lib/qt6/plugins/kwin/effects/
+          configs/kwin_cube3dwindows_config.so.
+   [  ] 1.2 User-Space Override Isolation & Clean Uninstall:
+        - Confirm no stale ~/.local/share/kwin/effects/cube3dwindows/ shadows
+          /usr/local/share/kwin/effects/cube3dwindows/.
+        - Test 'sudo pkg delete kwin-effect-cube3dwindows' and verify
+          pre-deinstall unloads cube3dwindows cleanly via qdbus6.
+   [  ] 1.3 Live KWin D-Bus Reload & Clean Session Logs:
+        - Execute qdbus6 unloadEffect / loadEffect cube3dwindows and inspect
+          KWin session logs (~/.local/share/sddm/wayland-session.log) for 0
+          QML or QtQuick3D warnings/errors.
+
+2. ACTIVATION, SHORTCUTS & NAVIGATION CONTROLS
+   [  ] 2.1 Activation Triggers (Shortcut, Custom Shortcut & Screen Edges):
+        - Open and close via Meta+Shift+C ('Toggle PlasmaCube 3D (3D Windows)'),
+          shortcut rebinding, and Screen Edges.
+   [  ] 2.2 Mouse Orbit, Scroll-Wheel Zoom & Camera Controls:
+        - Verify smooth 360-deg orbit and zoom with cameraRotation,
+          Invert X/Y checkboxes, and Camera distance factor (100-500%).
+   [  ] 2.3 Keyboard Navigation & Click-to-Select Picking:
+        - Verify Left/Right arrows, Enter/Space select, Esc cancel, and
+          click-to-select on faces and floating 3D windows.
+
+3. VIRTUAL DESKTOP GEOMETRY MODES (1, 2 & 3+ DESKTOPS)
+   [  ] 3.1 Single Virtual Desktop (1 Desktop Mode):
+        - Configure 1 virtual desktop: verify centered rotatable 3D slab,
+          locked 100% opacity, and obsidian-black vs. mirrored rear face.
+   [  ] 3.2 Dual Virtual Desktops (2 Desktops Mode):
+        - Configure 2 virtual desktops: verify flush back-to-back 180 deg slab
+          with zero seam or Z-fighting, face opacity automatically locked to
+          100% opaque, and smooth flip between desktop 1 and desktop 2.
+   [  ] 3.3 Classic Prism / Cube (3, 4 & 6+ Desktops):
+        - Configure 3, 4, and 6 virtual desktops: verify polygonal prism
+          geometry, Cube face displacement (0-500 px), and zero caps.
+
+4. 3D FLOATING WINDOWS, SLABS & DOCK ELEVATION
+   [  ] 4.1 Per-Face Normalized +Z Stacking Order & Stack Compression:
+        - Open 5+ overlapping windows on one desktop: verify each window lifts
+          along +Z in exact stackingOrder with zero Z-fighting, respecting
+          Window Z-spacing (per layer) and compressing smoothly under Maximum
+          stack elevation when many windows are open.
+   [  ] 4.2 Thick 3D Screen & Window Slabs (1-20 pt) & Rear Face Mode:
+        - Adjust 3D screen & window thickness (1-20 pt): verify solid 3D
+          parallelepiped depth and subtly lit extruded edges on both desktop
+          screens and floating windows with crisp inset rounded corners.
+        - Toggle 'Solid black rear face on 3D slabs': checked shows solid
+          obsidian-black back; unchecked shows horizontally-mirrored extruded
+          rear content aligned 1:1 along Z on screens and windows.
+   [  ] 4.3 Panel & Dock Elevation & 3D Thickness (Plasma Panels & WayPlank):
+        - Verify panels/docks float at dedicated Panel / Dock elevation with
+          alpha-masked 3D thickness (zero black box) and BlackBackFace parity.
+        - Toggle 'Float panels and docks above normal windows' ON vs. OFF and
+          confirm correct Z ordering relative to maximized/normal windows.
+   [  ] 4.4 Smooth Enter / Exit Z-Elevation Animation:
+        - With 'Smoothly animate Z-elevation on cube open/close' ON, verify
+          windows smoothly lift off z=0 on open and land flush on close; with
+          checkbox OFF, verify instant snap to target elevation.
+   [  ] 4.5 Overhanging Windows (Clipped vs. Extended 3D Floating Slab):
+        - Drag a window partially past left, right, top, and bottom screen
+          edges: with 'Clip overhanging windows to cube face edges' ON, window
+          clips cleanly to face edges; with checkbox OFF, full 3D window slab
+          extends freely into 3D space outside the screen edges.
+   [  ] 4.6 Live Window Lifecycle Safety While Cube Is Open:
+        - Open, close, minimize, unminimize, and restack windows while the
+          cube is active: verify zero crashes, zero orphaned slabs, and zero
+          null/destroyed object QML errors.
+
+5. BASE-PLANE SHADOWS & APPEARANCE
+   [  ] 5.1 Projected Drop Shadows on Desktop Plane (z = 0):
+        - Toggle 'Project window drop shadows onto desktop face' ON/OFF and
+          adjust Shadow opacity (0-100%): verify soft drop shadows under
+          lifted windows animate smoothly with elevation and zero Z-fighting.
+   [  ] 5.2 Face Opacity Transparency & 1-2 Desktop Lock:
+        - Verify clean 10-100% translucency on 3+ desktops and locked opaque
+          rendering + grayed-out Settings controls on 1-2 desktops.
+
+6. INFINITE 360-DEGREE SKY-SPHERE BACKDROP
+   [  ] 6.1 Default Bundled Skydome & Solid Color Fallback:
+        - Verify empty path renders skydome_default.jpg and switching to Solid
+          Color applies the picked BackgroundColor cleanly.
+   [  ] 6.2 Custom Bitmap Loading, Special Paths & Missing-File Fallback:
+        - Load PNG/JPG/WebP/HDR/EXR including spaces & '[...]' and enter a
+          missing path to verify graceful fallback to skydome_default.jpg.
+   [  ] 6.3 Sky-Sphere Controls (Blur, Rotation, Brightness & Color Fidelity):
+        - Adjust Sky sphere blur (0-100%), rotation (-180 to +180 deg), and
+          brightness (20-300%): verify smooth live updates and accurate colors
+          under TonemapModeNone (no washed-out HDR blowout).
+
+7. NATIVE SYSTEM SETTINGS KCM (kwin_cube3dwindows_config.so)
+   [  ] 7.1 KCM Layout, 4-Tab UI, Unified Sync & 9-Language Embedded i18n:
+        - Verify 4-tab QTabWidget layout, all 11 SpinBox+Slider pairs, '&' tab
+          titles, Defaults/Reset/Apply/OK, and 9-language embedded i18n via
+          FAT/Test Files/Localization/switch_lang.sh <locale>.
+   [  ] 7.2 Inline 'Browse...' File Chooser, Color Picker & Drag-and-Drop:
+        - Verify 'Browse...', 'Pick Color...', manual entry, and Dolphin DnD
+          (and clean hidden buttons in standalone .kpackage mode).
+   [  ] 7.3 Live Reconfigure Dispatch (Zero Compositor Restart):
+        - Change elevation, slab thickness, sky image, or opacity and click
+          Apply: verify reconfigureEffect("cube3dwindows") updates KWin live.
+
+8. MULTI-MONITOR, HIDPI & COMPOSITOR COEXISTENCE
+   [  ] 8.1 Multi-Monitor Isolation & HiDPI Buffer Geometry:
+        - Verify per-screen ScreenView/CubeFace isolation on multi-monitor
+          setups and crisp HiDPI rendering (fractional/integer scale, CSD
+          shadows via bufferGeometry without cut-off borders).
+   [  ] 8.2 Coexistence With Stock KDE Cube & Session Persistence:
+        - Verify enabling/disabling stock 'cube' alongside 'cube3dwindows'
+          causes zero shortcut or config collisions, and all saved settings
+          persist cleanly across Plasma Log Out / Log In.
+
+9. HIDDEN EASTER EGG (ROCK MODE)
+   [  ] 9.1 Activation & Clean Teardown:
+        - Open cube, type 'ROCK', exit via 'ROCK'/Esc/desktop switch: verify
+          clean audio, FrameAnimation, and timer teardown.
+   [  ] 9.2 Live Rock Streams, Station Switch, Mute & Offline Fallback:
+        - Verify SomaFM / Radio Paradise streams, [N] switch, [M] mute, and
+          clean visual-only offline fallback without qt6-multimedia.
+   [  ] 9.3 Visual Synchronization & Scrolling Credits Marquee:
+        - Verify multi-band +Z window equalizer dance, cycling stage-light
+          edge reflections, and smooth right-to-left scrolling marquee
+          crediting both Sergio Melas and Vlad Zahorodnii.
+
+================================================================================
+SESSION 2 RESULT: [OPEN GATE 2] (FreeBSD KDE Plasma 6 / KWin 6)
+================================================================================
+  * Tests: [28] | Passed: [0] [ok] | Squashed: [0] [ko->ok] | [0] [ko->imp]
+  * Pending: [28] [  ] | Re-Test: [0] [ko->test] | Open Defects: [0] [ko]
+  * Protocol Limitations: [0] [NA] | Compliance: [0.0]%

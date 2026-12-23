@@ -1,0 +1,165 @@
+# Simplified Chinese translations for PlasmaCube 3D.
+# Copyright (C) 2026 Sergio Melas <sergiomelas@gmail.com>
+# This file is distributed under the same GPL-2.0/GPL-3.0 license as PlasmaCube 3D.
+msgid ""
+msgstr ""
+"Project-Id-Version: kwin-effect-cube3dwindows 0.1.2\n"
+"Report-Msgid-Bugs-To: sergiomelas@gmail.com\n"
+"PO-Revision-Date: 2026-12-28 00:00+0000\n"
+"Last-Translator: Sergio Melas <sergiomelas@gmail.com>\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "/path/to/image.jpg or file:// URL (empty = built-in)"
+msgstr "/path/to/image.jpg 或 file:// URL（留空 = 内置）"
+
+msgid "3D Windows && Slabs"
+msgstr "3D 窗口与厚度"
+
+msgid "3D screen & window thickness:"
+msgstr "3D 屏幕与窗口厚度："
+
+msgid "Add Virtual Desktop"
+msgstr "添加虚拟桌面"
+
+msgid "Appearance && Shadows"
+msgstr "外观与阴影"
+
+msgid "Arrange desktops in a 3D virtual cube with floating elevated windows and docks"
+msgstr "将虚拟桌面排列为带悬浮立体窗口和停靠栏的 3D 立方体"
+
+msgid "At least 1 virtual desktop is required to display PlasmaCube 3D, but %1 are present"
+msgstr "显示 PlasmaCube 3D 至少需要 1 个虚拟桌面，当前有 %1 个"
+
+msgid "At least 1 virtual desktop is required to display PlasmaCube 3D, but %1 is present"
+msgstr "显示 PlasmaCube 3D 至少需要 1 个虚拟桌面，当前有 %1 个"
+
+msgid "Background && Sky Sphere"
+msgstr "背景与全景天空球"
+
+msgid "Background mode:"
+msgstr "背景模式："
+
+msgid "Browse..."
+msgstr "浏览..."
+
+msgid "Camera distance factor:"
+msgstr "相机距离系数："
+
+msgid "Choose Sky Sphere Image"
+msgstr "选择天空球图片"
+
+msgid "Choose Solid Background Color"
+msgstr "选择纯色背景颜色"
+
+msgid "Clip overhanging windows to cube face edges"
+msgstr "将超出屏幕边缘的窗口裁剪到立方体面边界内"
+
+msgid "Could not locate PlasmaCube 3D effect package."
+msgstr "找不到 PlasmaCube 3D 特效包。"
+
+msgid "Cube Geometry && Camera"
+msgstr "立方体几何与相机"
+
+msgid "Cube face displacement:"
+msgstr "立方体面位移："
+
+msgid "Cube face opacity:"
+msgstr "立方体面不透明度："
+
+msgid "Enter a local path / file:// URL, or use Copy Location in Dolphin and paste here (PNG, JPG, WebP, HDR, or EXR)."
+msgstr "输入本地路径 / file:// URL，或在 Dolphin 中使用“复制位置”并粘贴到此处（PNG、JPG、WebP、HDR、EXR）。"
+
+msgid "Float panels and docks above normal windows"
+msgstr "让面板和停靠栏始终悬浮在普通窗口之上"
+
+msgid "Hex color (#RRGGBB) used when Background mode is set to Solid Color."
+msgstr "背景模式设为纯色时使用的十六进制颜色 (#RRGGBB)。"
+
+msgid "Infinite Sky Sphere (Bitmap)"
+msgstr "无限全景天空球 (位图)"
+
+msgid "Invert horizontal mouse drag"
+msgstr "反转水平鼠标拖动"
+
+msgid "Invert vertical mouse drag"
+msgstr "反转垂直鼠标拖动"
+
+msgid "Maximum stack elevation:"
+msgstr "最大堆叠悬浮高度："
+
+msgid "Missing PlasmaCube 3D config files (main.xml / config.ui)."
+msgstr "缺少 PlasmaCube 3D 配置文件 (main.xml / config.ui)。"
+
+msgid "Note: With 1 or 2 virtual desktops, face opacity is automatically locked to 100% opaque."
+msgstr "注意：当只有 1 或 2 个虚拟桌面时，面不透明度会自动锁定为 100%。"
+
+msgid "Open color picker for Solid Color background mode"
+msgstr "打开纯色背景颜色选择器"
+
+msgid "Open file chooser to select a sky-sphere bitmap"
+msgstr "打开文件选择器以选择天空球图片"
+
+msgid "Panel / Dock elevation:"
+msgstr "面板 / 停靠栏高度："
+
+msgid "Pick Color..."
+msgstr "选择颜色..."
+
+msgid "PlasmaCube 3D (3D Windows)"
+msgstr "PlasmaCube 3D (3D 窗口)"
+
+msgid "Project window drop shadows onto desktop face"
+msgstr "在桌面平面上投射窗口阴影"
+
+msgid "Shadow opacity:"
+msgstr "阴影不透明度："
+
+msgid "Sky Sphere Images (*.png *.jpg *.jpeg *.webp *.hdr *.exr);;All Files (*)"
+msgstr "天空球图片 (*.png *.jpg *.jpeg *.webp *.hdr *.exr);;所有文件 (*)"
+
+msgid "Sky sphere bitmap path:"
+msgstr "天空球图片路径："
+
+msgid "Sky sphere blur:"
+msgstr "天空球模糊度："
+
+msgid "Sky sphere brightness:"
+msgstr "天空球亮度："
+
+msgid "Sky sphere rotation:"
+msgstr "天空球旋转角度："
+
+msgid "Smoothly animate Z-elevation on cube open/close"
+msgstr "打开/关闭立方体时平滑动画过渡 Z 轴高度"
+
+msgid "Solid Color"
+msgstr "纯色"
+
+msgid "Solid background color (%1) — click to choose"
+msgstr "纯色背景 (%1) — 点击选择"
+
+msgid "Solid background color:"
+msgstr "纯色背景颜色："
+
+msgid "Solid black rear face on 3D slabs (uncheck for mirrored extruded content)"
+msgstr "3D 立体块背面为纯黑色（取消勾选则显示镜像背面内容）"
+
+msgid "Supports PNG, JPG, WebP, HDR, and EXR. Enter a path / file:// URL, or use 'Copy Location' in Dolphin and paste here (empty = built-in)."
+msgstr "支持 PNG、JPG、WebP、HDR 和 EXR。输入路径 / file:// URL，或在 Dolphin 中使用“复制位置”并粘贴到此处（留空 = 内置）。"
+
+msgid "Supports PNG, JPG, WebP, HDR, and EXR. Use Browse..., drag from Dolphin, or enter a path / file:// URL (empty = built-in)."
+msgstr "支持 PNG、JPG、WebP、HDR 和 EXR。可点击“浏览...”、从 Dolphin 拖放，或输入路径 / file:// URL（留空 = 内置）。"
+
+msgid "Toggle PlasmaCube 3D (3D Windows)"
+msgstr "切换 PlasmaCube 3D (3D 窗口)"
+
+msgid "Unable to open config.ui."
+msgstr "无法打开 config.ui。"
+
+msgid "Window Z-spacing (per layer):"
+msgstr "窗口 Z 轴间距 (每层)："
+
